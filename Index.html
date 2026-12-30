@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>♡ QUAQUA ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(145deg, #321b29, #512b3d, #3b202f);
+    color: #f8e9ed;
+    font-family: Georgia, serif;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    color: rgba(232, 169, 190, 0.17);
+    animation: float 9s ease-in-out infinite;
+}
+
+.floating-heart:nth-child(1) {
+    left: 8%;
+    top: 15%;
+    font-size: 25px;
+}
+
+.floating-heart:nth-child(2) {
+    left: 85%;
+    top: 20%;
+    font-size: 35px;
+    animation-delay: 2s;
+}
+
+.floating-heart:nth-child(3) {
+    left: 15%;
+    top: 75%;
+    font-size: 20px;
+    animation-delay: 3s;
+}
+
+.floating-heart:nth-child(4) {
+    left: 80%;
+    top: 78%;
+    font-size: 28px;
+    animation-delay: 1s;
+}
+
+.floating-heart:nth-child(5) {
+    left: 50%;
+    top: 8%;
+    font-size: 17px;
+    animation-delay: 4s;
+}
+
+.floating-heart:nth-child(6) {
+    left: 48%;
+    top: 90%;
+    font-size: 22px;
+    animation-delay: 2s;
+}
+
+.sparkle {
+    position: absolute;
+    color: rgba(255, 225, 235, 0.5);
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+.sparkle:nth-child(7) {
+    top: 30%;
+    left: 25%;
+}
+
+.sparkle:nth-child(8) {
+    top: 65%;
+    left: 75%;
+    animation-delay: 1s;
+}
+
+.sparkle:nth-child(9) {
+    top: 85%;
+    left: 35%;
+    animation-delay: 2s;
+}
+
+.sparkle:nth-child(10) {
+    top: 12%;
+    left: 70%;
+    animation-delay: 1.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 520px;
+    padding: 38px 30px;
+    text-align: center;
+    background: rgba(255, 239, 244, 0.055);
+    border: 1px solid rgba(255, 220, 230, 0.15);
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(8px);
+    animation: appear 0.8s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-number {
+    color: #d99aae;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.ornament {
+    color: #d99aae;
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.text {
+    color: #f4dce4;
+    font-size: 17px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    min-height: 40px;
+}
+
+.divider {
+    width: 65px;
+    height: 1px;
+    background: rgba(217, 154, 174, 0.55);
+    margin: 28px auto;
+}
+
+button {
+    margin-top: 28px;
+    padding: 13px 28px;
+    border: 1px solid rgba(230, 174, 191, 0.55);
+    border-radius: 30px;
+    background: rgba(217, 154, 174, 0.13);
+    color: #f8e9ed;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: rgba(217, 154, 174, 0.3);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.main-heart {
+    color: #e6a1b7;
+    font-size: 48px;
+    margin: 10px 0 25px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+/* DESAFIO FINAL */
+
+#screen4 {
+    max-height: calc(100vh - 30px);
+    overflow-y: auto;
+}
+
+.quiz-intro {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e8cbd5;
+    margin-bottom: 25px;
+}
+
+.quiz-field {
+    text-align: left;
+    margin-bottom: 17px;
+}
+
+.quiz-label {
+    display: block;
+    color: #d99aae;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin-bottom: 7px;
+    font-family: Arial, sans-serif;
+}
+
+.quiz-input {
+    display: block;
+    width: 100%;
+    height: 49px;
+    border: 1px solid rgba(217, 154, 174, 0.4);
+    border-radius: 9px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.055);
+    color: #fff0f4;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.quiz-input:focus {
+    border-color: #d99aae;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.quiz-input.error {
+    border-color: #ef6464;
+}
+
+.error-message {
+    display: none;
+    color: #ff7777;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    margin-top: 7px;
+    text-align: center;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* CHUVA FINAL DE CORAÇÕES */
+
+.heart-rain {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 20;
+    display: none;
+}
+
+.heart-rain.active {
+    display: block;
+}
+
+.rain-heart {
+    position: absolute;
+    top: -50px;
+    color: #e6a1b7;
+    animation: heartFall linear forwards;
+    user-select: none;
+    text-shadow: 0 0 12px rgba(255, 180, 205, 0.3);
+}
+
+@keyframes heartFall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.9;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* TELA FINAL */
+
+body.final-mode {
+    overflow: hidden;
+}
+
+body.final-mode .background {
+    display: none;
+}
+
+body.final-mode .container {
+    display: none;
+}
+
+body.final-mode {
+    background: linear-gradient(145deg, #321b29, #512b3d, #3b202f);
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    .screen {
+        padding: 30px 22px;
+    }
+
+    .text {
+        font-size: 16px;
+    }
+
+    #screen4 {
+        max-height: calc(100dvh - 30px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- DECORACAO PRO FUNDO PRA TER CORACAP -->
+
+<div class="background">
+    <span class="floating-heart">♡</span>
+    <span class="floating-heart">♡</span>
+    <span class="floating-heart">♥</span>
+    <span class="floating-heart">♡</span>
+    <span class="floating-heart">♥</span>
+    <span class="floating-heart">♡</span>
+    <span class="sparkle">✧</span>
+    <span class="sparkle">✦</span>
+    <span class="sparkle">✧</span>
+    <span class="sparkle">✦</span>
+</div>
+
+<!-- MÚSICA -->
+
+<audio id="music" loop>
+    <source src="mymoonmyman.mp4" type="audio/mp4">
+</audio>
+
+<main class="container">
+
+    <!-- PRIMEIRA PAG -->
+    <section class="screen active" id="screen1">
+        <div class="page-number">0 DE 2</div>
+        <div class="ornament">EU TE AMO TESTE TESTE</div>
+        <div class="text" id="text1"></div>
+        <button id="button1" onclick="nextScreen(2)" style="display:none;">
+            PROXIMO
+        </button>
+    </section>
+
+
+
+    <!-- SEGUNDA PAG -->
+    <section class="screen" id="screen2">
+        <div class="page-number">1 DE 2</div>
+        <div class="ornament">MY MOON...</div>
+        <div class="text" id="text2"></div>
+        <button id="button2" onclick="nextScreen(3)" style="display:none;">PROXIMO</button>
+    </section>
+
+
+
+    <!-- TERCEIRA PAG -->
+    <section class="screen" id="screen3">
+        <div class="page-number">2 DE 2</div>
+        <div class="ornament">...MY WOMAN</div>
+        <div class="text" id="text3"></div>
+        <button id="button3" onclick="nextScreen(4)" style="display:none;">Pronta para revelar a surpresa?</button>
+    </section>
+
+
+
+    <!-- FINAL -->
+    <section class="screen" id="screen4">
+        <div class="ornament">POSSO FAZER UMA PERGUNTINHA?</div>
+        <div class="text quiz-intro">
+            De cada texto que eu enviei, cada um deles eu fiz ja pensando nesse dia. Eu to a muito, MUITO TEMPO querendo te mostrar isso. Quaqua, eu quero que você volte em cada um dos meus textinhos e pegue a primeira palavra de cada um deles. Quero que as coloque em ordem em cada um desses retangulos abaixo.</br></br>(NÃO USA ACENTOS, AS LETRAS FICAM AUTOMATICAMENTE MAIUSCULAS E, CASO TENHA PERDIDO ALGUM DOS TEXTINHOS, ME MANDA MENSAGEM QUE EU TE ENVIO TODOS ELES DE NOVO.)
+        </div>
+
+        <div id="quiz">
+            <div class="quiz-field">
+                <label class="quiz-label" for="answer1">1º TEXTINHO</label>
+                <input class="quiz-input" id="answer1" type="text"
+                    autocomplete="off" autocapitalize="characters">
+                <div class="error-message" id="error1">
+                    Essa palavra não está correta. Tente novamente.
+                </div>
+            </div>
+
+            <div class="quiz-field">
+                <label class="quiz-label" for="answer2">2º TEXTINHO</label>
+                <input class="quiz-input" id="answer2" type="text"
+                    autocomplete="off" autocapitalize="characters">
+                <div class="error-message" id="error2">
+                    Essa palavra não está correta. Tente novamente.
+                </div>
+            </div>
+
+            <div class="quiz-field">
+                <label class="quiz-label" for="answer3">3º TEXTINHO</label>
+                <input class="quiz-input" id="answer3" type="text"
+                    autocomplete="off" autocapitalize="characters">
+                <div class="error-message" id="error3">
+                    Essa palavra não está correta. Tente novamente.
+                </div>
+            </div>
+
+            <div class="quiz-field">
+                <label class="quiz-label" for="answer4">4º TEXTINHO</label>
+                <input class="quiz-input" id="answer4" type="text"
+                    autocomplete="off" autocapitalize="characters">
+                <div class="error-message" id="error4">
+                    Essa palavra não está correta. Tente novamente.
+                </div>
+            </div>
+
+            <div class="quiz-field">
+                <label class="quiz-label" for="answer5">5º TEXTINHO</label>
+                <input class="quiz-input" id="answer5" type="text"
+                    autocomplete="off" autocapitalize="characters">
+                <div class="error-message" id="error5">
+                    Essa palavra não está correta. Tente novamente.
+                </div>
+            </div>
+
+            <button onclick="checkAnswers()">
+                Confirmar ♡
+            </button>
+
+        </div>
+    </section>
+
+</main>
+<!-- CHUVA DE CORACAO INTRO -->
+<div class="heart-rain" id="heartRain"></div>
+
+<script>
+/* TEXTINHOS */
+const textos = {
+    pagina1: "Eu nunca fui tão bom fazendo textinhos ou surpresas, mas decidi tentar algo diferente dessa vez.\n\nAna, antes de você prosseguir, quero dizer que eu te amo. Eu te amo muito e não paro de pensar em você. Eu to um pouco nervoso escrevendo isso e sorrindo bobo pra caramba enquanto programo. Eu espero que você goste. ♡",
+    pagina2: "COLOQUE AQUI O SEGUNDO TEXTO.",
+    pagina3: "COLOQUE AQUI O TERCEIRO TEXTO."
+};
+
+/* CONFIGURACAO */
+let currentScreen = 1;
+let musicStarted = false;
+
+
+/* LETRA POR LETRA */
+function typeText(elementId, text, callback) {
+    const element = document.getElementById(elementId);
+    element.textContent = "";
+    let index = 0;
+    const interval = setInterval(() => {
+        element.textContent += text.charAt(index);
+        index++;
+        if (index >= text.length) {
+            clearInterval(interval);
+            if (callback) {
+                callback();
+            }
+        }
+    }, 35);
+}
+
+
+
+/* MÚSICA */
+function startMusic() {
+
+    if (musicStarted) return;
+
+    const music = document.getElementById("music");
+
+    music.volume = 0.35;
+
+    music.play().then(() => {
+
+        musicStarted = true;
+
+    }).catch(() => {
+
+        console.log("A música precisa de uma interação do usuário.");
+
+    });
+
+}
+
+
+
+/* MOSTRAR BOTPES */
+function showButton(id) {
+    const button = document.getElementById(id);
+    button.style.display = "inline-block";
+}
+
+
+
+/* INICIO PAGINAS */
+function startFirstScreen() {
+    typeText("text1", textos.pagina1, () => {
+        showButton("button1");
+    });
+}
+function startSecondScreen() {
+    typeText("text2", textos.pagina2, () => {
+        showButton("button2");
+    });
+}
+function startThirdScreen() {
+    typeText("text3", textos.pagina3, () => {
+        showButton("button3");
+    });
+}
+
+
+
+/* PAGINAS / MUSICA PAGINA 2 */
+function changeScreen(number) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+    document.getElementById("screen" + number).classList.add("active");
+    currentScreen = number;
+}
+function nextScreen(number) {
+    startMusic();
+    if (number === 2) {
+        changeScreen(2);
+        startSecondScreen();
+    }
+    else if (number === 3) {
+        changeScreen(3);
+        startThirdScreen();
+    }
+    else if (number === 4) {
+        changeScreen(4);
+    }
+}
+
+/* PALAVRAS CERTAS */
+const correctAnswers = [
+    "ANA",
+    "VOCE",
+    "QUER",
+    "NAMORAR",
+    "COMIGO"
+];
+
+/* LETRA MAIUSCULA */
+for (let i = 1; i <= 5; i++) {
+    const input = document.getElementById("answer" + i);
+    input.addEventListener("input", function() {
+        this.value = this.value.toLocaleUpperCase("pt-BR");
+        this.classList.remove("error");
+        document.getElementById("error" + i)
+            .classList.remove("show");
+    });
+}
+
+/* CHECK PALAVRAS */
+function checkAnswers() {
+
+    let allCorrect = true;
+
+    for (let i = 1; i <= 5; i++) {
+        const input = document.getElementById("answer" + i);
+        const error = document.getElementById("error" + i);
+        const answer = input.value.trim().toLocaleUpperCase("pt-BR");
+        if (answer === correctAnswers[i - 1]) {
+            input.classList.remove("error");
+            error.classList.remove("show");
+        } else {
+            input.classList.add("error");
+            error.classList.add("show");
+            allCorrect = false;
+        }
+    }
+    if (allCorrect) {
+        startFinal();
+    }
+}
+
+/* CHUVA DE CORACOES */
+function startFinal() {
+    document.body.classList.add("final-mode");
+    const rain = document.getElementById("heartRain");
+    rain.classList.add("active");
+    startHeartRain();
+}
+
+/* CHUVA */
+function startHeartRain() {
+    const rain = document.getElementById("heartRain");
+    const symbols = ["♡", "♥", "❤", "💕", "💗"];
+    setInterval(() => {
+        const heart = document.createElement("span");
+        heart.className = "rain-heart";
+        heart.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+        heart.style.animationDuration =
+            (4 + Math.random() * 5) + "s";
+        rain.appendChild(heart);
+        setTimeout(() => {
+            heart.remove();
+        }, 9500);
+    }, 180);
+}
+
+
+
+
+startFirstScreen();
+
+</script>
+</body>
+</html>
